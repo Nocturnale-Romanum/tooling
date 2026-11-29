@@ -1,6 +1,6 @@
 ---
 name: grehartker
-description: Construire la police NABC grehartker (neumes sangalliens pour GregorioTeX, détourés d'après l'antiphonaire de Hartker, Cod. Sang. 390–391, compatible avec gregall) : choisir des exemplaires dans Hartker (pages e-codices, planches de choix et variantes, sources des pièces NR pour les neumes rares), décomposer les glyphes en formes de base, importer les exemplaires retenus dans src/grehartker.sfd, caler et vérifier les métriques. À utiliser dès qu'il est question de grehartker, de gregall, de détourage de neumes, d'exemplaires de Hartker ou de formes de base NABC.
+description: Construire la police NABC grehartker (neumes sangalliens pour GregorioTeX, détourés d'après l'antiphonaire de Hartker, Cod. Sang. 390–391, compatible avec gregall) : choisir des exemplaires dans Hartker (pages e-codices, planches de choix et variantes, sources des pièces NR pour les neumes rares), décomposer les glyphes en formes de base, travailler sur grehartker.sfd (détourage terminé, sans fonds), caler et vérifier les métriques. À utiliser dès qu'il est question de grehartker, de gregall, de détourage de neumes, d'exemplaires de Hartker ou de formes de base NABC.
 ---
 
 # grehartker
