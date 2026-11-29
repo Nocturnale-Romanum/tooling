@@ -88,9 +88,8 @@ Liste complète : `reference/usage_nr.tsv`. Le rapport `build/avancement.csv` es
   compatibilité.
 - **Outils** : GPL-3.0, comme NR et Gregorio.
 - **Clause NC des images e-codices** : on ne sait pas si des contours redessinés sont une œuvre
-  dérivée des photographies. Le plus sûr est de demander l'accord de la Stiftsbibliothek,
-  surtout pour les livres vendus. Un brouillon de demande est prêt :
-  `docs/demande-autorisation-stiftsbibliothek.md`.
+  dérivée des photographies. Pas de demande à la Stiftsbibliothek pour l'instant (marteo,
+  29 novembre 2026).
 
 ## 5. Méthode proposée
 
