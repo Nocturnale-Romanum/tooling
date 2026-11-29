@@ -21,7 +21,7 @@ travailler et l'état des lieux.
 
 | Dépôt (github.com/Nocturnale-Romanum/…) | Rôle |
 |---|---|
-| `grehartker` (privé) | la police seule : `src/grehartker.sfd` (extraits de Hartker retenus en arrière-plan), licences, README court. **Garder ce dépôt propre** : ni outils, ni données de travail. |
+| `grehartker` (privé) | la police seule : `grehartker.sfd` à la racine (sans images de fond), `fonds.tsv` (manifeste des fonds), LICENSE, README. **Garder ce dépôt propre** : ni outils, ni données de travail. |
 | `tooling` | ce skill : `scripts/`, `reference/`, `sources/`, `docs/` |
 | `gregorio-patch` | `gregall.sfd`, `gregall.ttf` (version NR de gregall), `gregoriotex-nabc.lua` |
 | `nocturnale-romanum` | `gabc/*_marteo.gabc`, pour l'usage des glyphes et les sources des pièces |
@@ -47,10 +47,10 @@ Les scripts cherchent ces dépôts à côté de `tooling`, sinon dans les variab
   `clS1`, transcrite par dcrochu) ;
   `texlua` pour `S/nabc_occurrences.lua` (emplois des glyphes par pièce et syllabe).
 - Les images de Hartker (CC BY-NC) restent dans `cache/` (non versionné) ; seules les boîtes
-  des découpes sont versionnées (`sources/`), et les extraits retenus vivent dans le `.sfd`.
+  des découpes sont versionnées (`sources/`) ; les fonds de la police se reconstruisent depuis `fonds.tsv`.
 
 Ci-dessous, `S` désigne `scripts/`, `K` la racine du skill, `F` le fichier
-`<grehartker>/src/grehartker.sfd`, `GA` le fichier `<gregorio-patch>/gregall.sfd`.
+`<grehartker>/grehartker.sfd`, `GA` le fichier `<gregorio-patch>/gregall.sfd`.
 
 ## Règles décidées par marteo
 
@@ -216,16 +216,26 @@ Ci-dessous, `S` désigne `scripts/`, `K` la racine du skill, `F` le fichier
    `haut` pour `cl` ; `base` après `S/composer.py` pour un composé (boîte du seul neume de base,
    colonne `base` de `sources/exemplaires.csv`) ou après `S/composer.py --copie` pour une variante.
 
-## Détourer et construire (pas encore commencé)
+## Détourage (terminé)
 
-1. Détourer la forme de base au premier plan de `F` (FontForge), d'après l'image d'arrière-plan.
-2. `ffpython S/caler.py F <glyphe>` : calage et chasse ; les composés qui le référencent suivent.
-3. Composés : `ffpython S/composer.py F <composé>` (référence au neume de base), puis placer les
-   références aux modèles d'éléments aux positions de l'exemplaire. **À faire :** un outil qui
-   construit le composé entier depuis `reference/decompositions.tsv` et les boîtes mesurées sur
-   l'exemplaire.
-4. `ffpython S/check_metrics.py GA F K/reference/usage_nr.tsv`, puis
-   `ffpython S/build.py F build/grehartker.ttf` et un document de test GregorioTeX.
+**Le détourage est terminé (29 novembre 2026). On travaille désormais exclusivement sur `F`,
+`<grehartker>/grehartker.sfd`, le fichier principal, sans images de fond.**
+
+- Ne plus utiliser le fichier de travail `<grehartker>/detourage/grehartker-detourage.sfd` (avec
+  les fonds, non versionné) : il est gelé. S'il faut revoir un fond,
+  `ffpython S/fonds.py restaurer F <grehartker>/fonds.tsv <copie>.sfd` reconstruit une copie avec
+  les images, à ne jamais recommiter en place de `F`.
+- Couleurs dans `F` : vert tracé ou composé validé, cyan composé d'après gregall, bleu composé
+  d'après l'exemplaire, rose à composer, orange à tracer.
+- Composeurs (`S/composer_auto.py`, `S/composer_hors.py`), oriscus en glyphes techniques non codés
+  (`orpi`, `orsa`, `ortilde`), ligatures et exceptions (`reference/ligatures_composees.tsv`) :
+  voir les règles ci-dessus. Ne relancer les composeurs que sur des glyphes nommés.
+- Chasses : remises à gregall puis adaptées (29 novembre 2026) : plus étroit de plus de 10 % :
+  réduite de la moitié de l'écart ; plus large de 20 % au plus : augmentée de l'écart ; au-delà,
+  chasse gregall et réglage manuel par marteo.
+- Avant toute écriture dans `F` : vérifier que FontForge est fermé (`pgrep -a fontforge`) ;
+  écritures atomiques (`hartker.ecrire_sfd`). Vérifier ensuite avec
+  `ffpython S/check_metrics.py GA F`, puis `ffpython S/build.py F build/grehartker.ttf`.
 
 ## Autres scripts
 

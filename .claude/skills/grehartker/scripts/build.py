@@ -1,7 +1,7 @@
-"""Génère build/grehartker.ttf à partir de src/grehartker.sfd.
+"""Génère build/grehartker.ttf à partir de grehartker.sfd.
 
 Usage (avec le Python de FontForge) :
-    ffpython S/build.py src/grehartker.sfd build/grehartker.ttf
+    ffpython S/build.py grehartker.sfd build/grehartker.ttf
 """
 import sys
 

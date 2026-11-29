@@ -10,7 +10,7 @@ Caches (non versionnés, dans <skill>/cache/) :
 Emplacements des autres dépôts (variables d'environnement, sinon dossiers voisins de tooling) :
 - GREGORIO_PATCH : copie de github.com/Nocturnale-Romanum/gregorio-patch (gregall.sfd, .ttf) ;
 - NR_REPO        : copie de github.com/Nocturnale-Romanum/nocturnale-romanum (gabc/) ;
-- GREHARTKER     : copie de github.com/Nocturnale-Romanum/grehartker (src/grehartker.sfd).
+- GREHARTKER     : copie de github.com/Nocturnale-Romanum/grehartker (grehartker.sfd).
 """
 import csv
 import glob

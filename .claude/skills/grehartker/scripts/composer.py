@@ -1,8 +1,8 @@
 """Prépare un glyphe composé ou une variante épisémée / liquescente à partir du glyphe de base.
 
 Usage (avec le Python de FontForge) :
-    ffpython S/composer.py src/grehartker.sfd <glyphe composé> [...]
-    ffpython S/composer.py src/grehartker.sfd --copie <variante> [...]
+    ffpython S/composer.py grehartker.sfd <glyphe composé> [...]
+    ffpython S/composer.py grehartker.sfd --copie <variante> [...]
 
 Pour chaque glyphe composé (ex. `toSsu2`, base `toS` ; `cllsc3`, base `cl`) :
 - le premier plan est vidé (le contour gregall en bouche-trou reste visible dans le calque

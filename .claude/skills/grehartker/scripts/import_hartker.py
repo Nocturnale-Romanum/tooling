@@ -1,9 +1,9 @@
 """Importe une découpe de Hartker en arrière-plan d'un glyphe, à l'échelle commune.
 
 Usage (avec le Python de FontForge) :
-    ffpython S/import_hartker.py src/grehartker.sfd <glyphe> <ms> <page> <x> <y> <w> <h> [bas|haut|centre]
-    ffpython S/import_hartker.py src/grehartker.sfd <glyphe composé> <ms> <page> <x> <y> <w> <h> base <bx>,<by>,<bw>,<bh>
-    ffpython S/import_hartker.py src/grehartker.sfd --choisis <glyphe> …   exemplaires choisis (calage bas ; haut pour cl)
+    ffpython S/import_hartker.py grehartker.sfd <glyphe> <ms> <page> <x> <y> <w> <h> [bas|haut|centre]
+    ffpython S/import_hartker.py grehartker.sfd <glyphe composé> <ms> <page> <x> <y> <w> <h> base <bx>,<by>,<bw>,<bh>
+    ffpython S/import_hartker.py grehartker.sfd --choisis <glyphe> …   exemplaires choisis (calage bas ; haut pour cl)
 
 <ms> : csg-0390 ou csg-0391 ; <page> : numéro e-codices sur 3 chiffres (031, 100…).
 <x> <y> <w> <h> : boîte du neume en pixels de l'image e-codices en pleine résolution

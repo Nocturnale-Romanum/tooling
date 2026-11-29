@@ -1,7 +1,7 @@
 # grehartker — méthode et état des travaux
 
 > Document de référence du skill `grehartker` (dépôt `tooling` de Nocturnale Romanum).
-> Les chemins `scripts/`, `reference/`, `sources/` et `docs/` sont ceux du skill ; `src/grehartker.sfd`
+> Les chemins `scripts/`, `reference/`, `sources/` et `docs/` sont ceux du skill ; `grehartker.sfd`
 > est dans le dépôt `grehartker`.
 
 Police de neumes sangalliens pour GregorioTeX (NABC), redessinée **uniquement** d'après
@@ -98,7 +98,7 @@ Liste complète : `reference/usage_nr.tsv`. Le rapport `build/avancement.csv` es
    résolution et importées à cette échelle : les proportions de la main de Hartker sont
    conservées d'un glyphe à l'autre, sans mise à la taille au cas par cas comme dans gregall.
    Voir « Calibration » ci-dessous.
-2. **Par glyphe**, dans FontForge, sur `src/grehartker.sfd` :
+2. **Par glyphe**, dans FontForge, sur `grehartker.sfd` :
    - choisir un exemplaire représentatif dans Hartker et relever sa boîte (x, y, w, h) en
      pixels pleine résolution ;
    - `scripts/import_hartker.py` le télécharge, l'importe dans le calque Back à l'échelle 10, le
@@ -254,7 +254,7 @@ Remarques :
 ## 6. Outils
 
 La liste des scripts, leurs commandes et l'ordre de travail sont dans `SKILL.md`, à la racine du
-skill. Le dépôt `grehartker` ne contient que la police (`src/grehartker.sfd`, avec les extraits de
+skill. Le dépôt `grehartker` ne contient que la police (`grehartker.sfd`, avec les extraits de
 Hartker retenus en arrière-plan), ses licences et un README court.
 
 ## 7. Questions ouvertes

@@ -1,4 +1,4 @@
-"""Crée src/grehartker.sfd à partir de gregall.sfd.
+"""Crée grehartker.sfd à partir de gregall.sfd.
 
 Usage (avec le Python de FontForge) :
     ffpython S/init_grehartker.py <gregall.sfd> <grehartker.sfd>

@@ -1,7 +1,7 @@
 """Cale les contours détourés (premier plan) sur le gabarit gregall et ajuste la chasse.
 
 Usage (avec le Python de FontForge) :
-    ffpython S/caler.py src/grehartker.sfd [glyphe ...]
+    ffpython S/caler.py grehartker.sfd [glyphe ...]
 
 Sans nom de glyphe : tous les glyphes jaunes ou verts déjà détourés (premier plan différent
 du calque `gregall`). Avec des noms : ces glyphes, plus les glyphes composés qui les
