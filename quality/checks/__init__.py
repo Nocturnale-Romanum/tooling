@@ -1,4 +1,4 @@
 """Each check module defines NAME, DESCRIPTION and check(text) -> iterable of (pos, message)."""
-from . import asterisk, euouae, ob_cb, repetenda
+from . import asterisk, euouae, ob_cb, repetenda, syllabification
 
-CHECKS = [ob_cb, euouae, repetenda, asterisk]
+CHECKS = [ob_cb, euouae, repetenda, asterisk, syllabification]

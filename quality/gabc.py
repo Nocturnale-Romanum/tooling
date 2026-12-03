@@ -58,3 +58,34 @@ def to_c4(notes, clef):
   """Transpose GABC pitch letters written under clef to the same pitches under a c4 clef."""
   shift = 2 * (4 - clef[1]) + (3 if clef[0] == 'f' else 0)
   return ''.join(chr(ord(n) + shift) for n in notes.lower())
+
+
+def words(body, off=0):
+  """Words of a GABC body with their syllables: yield (offset of the first syllable, [syllable texts]).
+  Markup (<sp>, <i>, {}...) is dropped; a <sp> marker or a space separates words."""
+  cur, pos = [], None
+  for m in NOTE_GROUP.finditer(body):
+    start = body.rfind(')', 0, m.start()) + 1
+    txt = re.sub(r'<sp>.*?</sp>', ' ', body[start:m.start()])
+    txt = re.sub(r'<[^>]*>|[{}]', '', re.sub(r'%[^\n]*', '', txt))
+    if not txt.strip():
+      if txt and cur:
+        yield pos, cur
+        cur = []
+      continue
+    tokens = txt.split()
+    if txt[0].isspace() and cur:
+      yield pos, cur
+      cur = []
+    for i, t in enumerate(tokens):
+      if i:
+        yield pos, cur
+        cur = []
+      if not cur:
+        pos = off + start + txt.find(t)
+      cur.append(t)
+    if txt[-1].isspace():
+      yield pos, cur
+      cur = []
+  if cur:
+    yield pos, cur
