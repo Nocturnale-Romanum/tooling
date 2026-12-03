@@ -24,7 +24,7 @@ description: Ajouter des signes rythmiques GABC (points `.`, épisèmes `_`, `_0
 
 Ci-dessous, `S` désigne le dossier `scripts/` de ce skill. Lancer Python avec `-I` et `PYTHONIOENCODING=utf-8`.
 
-1. **Mettre NR à jour :** `git pull --ff-only`. marteo a pu commiter la pièce précédente entre-temps. Si le pull bloque sur la pièce générée, restée non suivie, vérifier qu'elle est identique à la copie de `--samples` avant de la retirer : marteo commite sa propre version de ce fichier.
+1. **Mettre NR à jour :** `git pull --rebase`. marteo a pu commiter la pièce précédente entre-temps. Si le pull bloque sur la pièce générée, restée non suivie, vérifier qu'elle est identique à la copie de `--samples` avant de la retirer : marteo commite sa propre version de ce fichier.
 2. **Apprendre de sa relecture :** si marteo a commité la pièce précédente, la comparer à la version générée.
    ```
    python -I S/compare_one.py <ID> --repo <NR> --samples <dossier>
@@ -40,6 +40,16 @@ Ci-dessous, `S` désigne le dossier `scripts/` de ce skill. Lancer Python avec `
    - garde une copie du fichier dans `--samples`, hors du dépôt, pour `compare_one.py`.
 
    Les pièces viennent dans l'ordre alphabétique. On peut aussi donner un `<ID>` à la place de `--next`.
+
+   **Si un `_marteo` commité existe déjà** (consigne de marteo, 03/12/2026) :
+   - si marteo dit de traiter la pièce « comme si le `_marteo` n'existait pas » (ou « comme si je n'avais jamais fait de proposition »), écraser sans rien demander : retirer le fichier, générer, et laisser la modification non commitée ;
+   - s'il ne le précise pas, **demander confirmation** avant d'écraser.
+
+   Un fichier non suivi que la session a généré et qui est resté intact (conforme au manifeste) peut être régénéré sans demander.
+
+   **Formules de verset : `GloriaPatri.txt`, référence essentielle.** Ce fichier, à la racine du dépôt [Liber Responsorialis](https://github.com/Nocturnale-Romanum/liber-responsorialis) (`gh api repos/Nocturnale-Romanum/liber-responsorialis/contents/GloriaPatri.txt -q .content | base64 -d`), donne le Gloria Patri standard de chaque mode, par clé, avec ses notes, son NABC et ses signes rythmiques. Les versets des répons suivent les mêmes formules. Le consulter :
+   - pour tout Gloria Patri : comparer la pièce générée à la formule du mode et de la clé, et signaler chaque écart ;
+   - quand le NABC d'un verset de dcrochu ne s'aligne pas, manque, ou reprend une autre formule que celle du mode (exemple : [0701N3R1](https://nocturnale.marteo.fr/chant/0701N3R1), *peccatóris*, où dcrochu avait mis la formule de *Fí-li-o* au lieu de celle de *Sanc-*) : proposer le NABC standard de la formule correspondante.
 
    **Rendu :** marteo compile et regarde lui-même les pièces, donc ne pas compiler ni regarder le rendu. `--pdf` (lualatex puis `pdftoppm`, avec `gregall`) ne sert que s'il le demande. Les collisions entre épisèmes et NABC ne se vérifient que sur le rendu.
 4. **Présenter la pièce à marteo**, avec :
