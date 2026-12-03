@@ -60,7 +60,7 @@ Effectifs sur les `_marteo` locaux (dépôt NR en retard de 3 commits, fichiers 
 - `repetenda` : 62, dont 20 `engraving`, 16 `nabc`, 9 `syllables`, 6 `nabc-missing`, 5 `period`, 3 `structure`, 2 `melody`, 1 `cb-in-gabc` ;
 - `asterisk` : 36, dont 15 `missing`, 13 `after-bar`, 6 `space`, 2 `bare` ;
 - `syllabification` : 0 ;
-- `euouae` : 0 sur les `_marteo` ; 16 sur les fichiers de base, que la PR #533 n'a pas corrigés ;
+- `euouae` : 0 sur les `_marteo` ; 15 sur les fichiers de base, que la PR #533 n'a pas corrigés ;
 - rapport des versets : 20 écarts isolés, 37 récurrents, 11 versets « mode à vérifier ».
 
 Marteo examine encore les écarts du rapport des versets et peut signaler d'autres faux positifs. Aucune correction des gabc n'a encore été lancée pour ces lots.
