@@ -18,6 +18,7 @@ with `NAME`, `DESCRIPTION` and `check(text)` yielding `(offset, message)` or `(o
 | `syllabification` | words follow the syllabification rules listed in `RULES` (`checks/syllabification.py`): a pattern on unaccented lower-case letters, `-` where the cut must be, `^`/`$` to anchor it (e.g. `^pas-ch`: Pas-cha, not Pa-scha); only words written in at least two syllables are checked |
 | `euouae` | antiphons (`office-part:an`) have exactly one `<eu>…</eu>`, holding `E U O U A E.` or `Et sic finiátur.`, whose melody (transposed to c4) is the one of the differentia of the `mode:` header; the table is `DIFFERENTIAE` in `checks/euouae.py` |
 | `ae-oe` | diphthongs are written `æ`/`œ`, never `ae`/`oe` in one syllable (`Noë`, `Is-ra-el` are hiatus); `æ` is the norm (`cælum`, not `cœlum`), `œ` only in the stems of `STEMS` (`checks/ae_oe.py`: `cœp-`, `pœn-`, `fœd-`, `prœl-`…), where a longer stem wins (`pænit-` over `pœn-`) |
+| `name-ascii` | the `name:` header is plain ASCII so that it can be searched: no accent nor ligature (`caelo`, `Praecursor`, `ingreditur`), except `ë` marking a hiatus (`Raphaëlis`) |
 
 ## Reports
 

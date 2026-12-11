@@ -45,6 +45,7 @@ Créer `quality/checks/<nom>.py` avec `NAME`, `DESCRIPTION` et `check(text)`, qu
 - **`asterisk`** (antiennes, répons, invitatoires ; pas les psaumes, hymnes ni oraisons) : la pièce a un `<sp>*</sp>`. S'il touche une barre, il est collé dessous : `<sp>*</sp>(,)`, et non `(,) <sp>*</sp>` ni `<sp>*</sp> (,)`. Aucune règle de placement pour les invitatoires. Lots : `missing` (aucun astérisque), `bare` (`*` écrit sans `<sp></sp>`), `after-bar`, `space`.
 - **`syllabification`** : liste `RULES` de `checks/syllabification.py`. Un motif s'écrit en lettres minuscules sans accents ; `-` marque la coupe obligatoire et aucune autre coupe n'est permise dans le motif ; `^` et `$` sont des ancres. Seuls les mots en au moins deux syllabes sont vérifiés. Règle actuelle : `^pas-ch` (Pas-cha, Pas-chæ, pas-chá-li…, comme la majorité des usages ; décision de marteo, commit NR 0171feae). Ajouter ici chaque règle de syllabation que donne marteo.
 - **`ae-oe`** : les diphtongues s'écrivent `æ` et `œ`, jamais `ae` ou `oe` dans une même syllabe (le tréma de `Noë` et la coupe `Is-ra-el` marquent un hiatus). `æ` est la norme (`cælum`, pas `cœlum`). `œ` seulement dans les radicaux de `STEMS` (`checks/ae_oe.py`) ; le radical le plus long l'emporte. Décisions de marteo (11 décembre 2026) : `œ` pour `cœp-`, `pœn-` (pœna), `fœd-`, `cœn-`, `cœt-`, `obœd-`, `fœn-`, `fœcund-`, `prœl-` ; `æ` pour `pænit-` (pænitentia, pænitet), `mær-` (mæror, mæret), `cæl-`. Lots : `digraph`, `oe`, `ae`.
+- **`name-ascii`** : l'en-tête `name:` est en ASCII pur pour qu'on puisse le chercher : ni accent ni ligature (`caelo`, `Praecursor`, `ingreditur`), sauf `ë` pour marquer un hiatus (`Raphaëlis`). Le check `ae-oe` ne lit donc que le corps du gabc, pas les en-têtes.
 - **Rapport `quality.versets`** (répons) : chaque verset est coupé à ses barres `;` et `:`. On calcule le squelette de chaque partie : notes ramenées en c4, notes répétées et motifs de récitation fusionnés. Un squelette partagé par au moins 4 versets du même mode est une forme standard.
   - Un verset de plus de deux incises est un « verset long » : l'incise initiale et les incises centrales peuvent finir sur une cadence provisoire, et les centrales commencer sans intonation. Leurs écarts ne sont pas signalés (faux positif de 5GN3R1).
   - Une moitié plus courte que 90 % des moitiés standard de son mode peut omettre le début de la formule (faux positif de 0118N1R2).
@@ -62,6 +63,8 @@ Effectifs sur les `_marteo` locaux (dépôt NR en retard de 3 commits, fichiers 
 - `asterisk` : 36, dont 15 `missing`, 13 `after-bar`, 6 `space`, 2 `bare` ;
 - `syllabification` : 0 ;
 - `ae-oe` (ajouté le 11 décembre) : 17, dont 6 `digraph`, 9 `oe`, 2 `ae` ;
+- `name-ascii` (ajouté le 11 décembre) : 1 (A4N3R3, `ingréditur`) ;
+- marteo veut corriger ces lots lors d'une passe qualité finale, quand l'ouvrage sera prêt, pas avant ;
 - `euouae` : 0 sur les `_marteo` ; 15 sur les fichiers de base, que la PR #533 n'a pas corrigés ;
 - rapport des versets : 20 écarts isolés, 37 récurrents, 11 versets « mode à vérifier ».
 
